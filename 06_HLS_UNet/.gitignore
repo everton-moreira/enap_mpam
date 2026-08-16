@@ -1,0 +1,19 @@
+# Data / outputs — não versionar
+hls_composites/
+mapbiomas_rasters/
+patches/
+models/
+inference/
+validation/
+data/
+IBGE_FCU_2022/
+agsn_2019/
+
+# Config with actual paths
+config.yaml
+
+# Notebooks convertidos
+*.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.log

@@ -1,0 +1,57 @@
+# Optional config for the 06_HLS_UNet pipeline.
+# All scripts accept CLI args and ignore this file — it's a reference / template.
+# Copy to config.yaml and edit paths for your setup.
+
+paths:
+  # Input data
+  coords_csv: "data/coords_mcmv_cleaned.csv"
+  fcu_2022_shp: "IBGE_FCU_2022/qg_2022_670_fcu_agreg.shp"
+  agsn_2019_shp: "agsn_2019/AGSN_2019.shp"
+
+  # Working folders
+  hls_composites: "hls_composites"   # sync from Drive after 6A
+  mapbiomas_rasters: "mapbiomas_rasters"  # brazil_coverage_{YEAR}.tif
+  patches_dir: "patches"
+  models_dir: "models"
+  inference_dir: "inference"
+  validation_dir: "validation"
+
+  # Old panel for baseline comparison (Test 3)
+  old_panel: "data/painel_unificado_mcmv_favela.csv"
+
+download:
+  drive_folder: "hls_composites"
+  years: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022]
+  buffer_radius_m: 3000
+  export_scale_m: 30
+  max_cloud_pct: 70
+  project_id: null   # your GEE Cloud project ID, or null
+
+patches:
+  patch_size: 256
+  stride: 128
+  min_pos_pixels: 20
+  topk_fallback: 3
+  val_frac: 0.20
+  seed: 42
+  training_years: [2019, 2022]
+
+training:
+  encoder_name: "efficientnet-b3"
+  in_channels: 8
+  batch_size: 16
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  early_stop_patience: 8
+  lr_scheduler_patience: 3
+  dice_weight: 0.5
+
+inference:
+  patch_size: 512
+  stride: 256
+  batch_size: 8
+  threshold: 0.35        # set from val optimization in 6E
+  use_tta: true
+  save_masks: false      # true to save binary GeoTIFF per (buffer, year)
+  min_object_size_px: 9  # ~0.8 hectare at 30 m
